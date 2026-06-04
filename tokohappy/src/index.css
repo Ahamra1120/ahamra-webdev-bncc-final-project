@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* ── Global ──────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: #F8FAFC;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Animations ──────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-16px); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.anim-fade-up    { animation: fadeUp   0.6s ease both; }
+.anim-fade-in    { animation: fadeIn   0.6s ease both; }
+.anim-slide-l    { animation: slideLeft  0.6s ease both; }
+.anim-slide-r    { animation: slideRight 0.6s ease both; }
+.anim-float      { animation: float 3.5s ease-in-out infinite; }
+.anim-marquee    { animation: marquee 22s linear infinite; }
+
+.d-100 { animation-delay: 0.10s; }
+.d-200 { animation-delay: 0.20s; }
+.d-300 { animation-delay: 0.30s; }
+.d-400 { animation-delay: 0.40s; }
+.d-500 { animation-delay: 0.50s; }
+
+/* ── Design tokens (CSS vars) ────────────── */
+:root {
+  --brand:       #4F46E5;   /* indigo-600  – primary actions */
+  --brand-dark:  #3730A3;   /* indigo-800  – hover */
+  --brand-light: #EEF2FF;   /* indigo-50   – tinted backgrounds */
+  --ink:         #0F172A;   /* slate-900   – headings */
+  --body:        #334155;   /* slate-700   – body text */
+  --muted:       #64748B;   /* slate-500   – secondary text */
+  --subtle:      #94A3B8;   /* slate-400   – placeholders */
+  --border:      #E2E8F0;   /* slate-200   – borders */
+  --surface:     #F8FAFC;   /* slate-50    – page bg */
+  --white:       #FFFFFF;
+  --danger:      #EF4444;
+  --success:     #10B981;
+}
